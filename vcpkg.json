@@ -1,6 +1,6 @@
 {
   "name": "bcbs-respawn-patch",
-  "version-string": "0.3.2",
+  "version-string": "0.3.3",
   "description": "Dynamic BCBS checkpoints for Skyrim Together, supporting Skyrim 1.6.x and 1.7.x with one SKSE DLL.",
   "dependencies": [
     {

@@ -1,0 +1,20 @@
+# Registre des décisions (ADR)
+
+Les dates ci-dessous sont celles des commits de référence, non des conversations si inconnues. Statuts : accepté, remplacé, rejeté, proposé. Les décisions historiques restent visibles.
+
+| ID / date | Statut | Contexte, décision et justification | Conséquences / alternatives / références |
+|---|---|---|---|
+| ADR-001 / août 2026 | Remplacé | L'implémentation initiale modifiait aaaessentialplayerscript.psc pour gérer les checkpoints. | Dépendance directe et conflits avec autres overrides ; raisons précises du choix initial non documentées. Remplacé par ADR-002. Commit initial 7581169b. |
+| ADR-002 / 2026-08-17 | Accepté | Alias Player autonome + ESP dédié ; ne plus modifier/redistribuer les scripts SM Essential Player. | Évite l'override et isole les responsabilités ; BCBS garde ses dépendances et la récupération. 273bd393, f8bb929a ; Source/Scripts, Source/Plugin. |
+| ADR-003 / 2026-08-17 | Accepté | Remplacer le déclencheur F5 par SKSE kSaveGame et un global float surveillé par Papyrus. | Couvre potentiellement tous types de save sans hook clavier ; latence/polling et types exacts à tester. e2438828, 6c2bd254 ; src/main.cpp. |
+| ADR-004 / 2026-08-17 | Accepté | Checkpoints locaux par client, marqueur existant résolu par filename + ID 0x000001. | Pas de synchronisation réseau ni master BCBS direct ; reste dépendant du marqueur. L'alternative d'un marqueur réseau partagé n'est pas retenue. 273bd393, 07929ba6 ; alias. |
+| ADR-005 / 2026-08-17 | Accepté | SkyUI standard SKI_ConfigBase, globals du patch, timer 1–30 min (5 par défaut), deux toggles. | Pas de MCM Helper ; compatibilité source SkyUI à contrôler. 965706b3, c63142c3, 0ea9e13e ; MCM/ESP. |
+| ADR-006 / 2026-08-17 | Accepté | VERSION canonique, patch +1 pour petit correctif/maintenance, minor +1 et patch 0 pour changement conséquent ; ESP du repo, staging package/, ZIP dans dist/. | Versions README/vcpkg synchronisées ; CMake et batch lisent VERSION. 1dbe8c6a, 40c26463, 92d4a5fa, 3d4c374f. |
+| ADR-007 / 2026-08-17 | Remplacé | CommonLibSSE-NG 3.5.3 via registre colorglass ; correctif du littéral sv dans PCH en 0.2.3. | Build 0.2.3 réussi ; incompatible avec nouveau besoin 1.7/V5. 888e6504, 2dc16a48. Remplacé par ADR-008. |
+| ADR-008 / 2026-10-26 | Accepté | Migrer sur fork MIT Zzyxz/CommonLibSSE-NG, commit 6fcfb68af0870e345a3656ac6da371a694fdb374 ; AE seul, DLL unique avec metadata V2/V5. | Alternatives : deux DLL/FOMOD (complexité), CommonLib maintenue GPL (implications de licence à étudier). Choix MIT pour éviter imposer une licence de projet sans accord. Ni SE 1.5.97 ni VR ciblés. 5c858033, 61b34fb0, d5657768, f850ea14, 38024f5d. Validation runtime encore ouverte. |
+| ADR-009 / 2026-10-26 | Accepté, provisoire | Passer au triplet x64-windows-static, retirer baseline vcpkg ancien après échec fmt, garder CommonLib épinglée. | 0.3.2 compile ; reproductibilité des ports diminuée. Épingler ultérieurement un baseline récent testé, ne pas réintroduire l'ancien. c55dced7, 7a2709a1, 6de370ff. |
+| ADR-010 / date d'échange non établie | Accepté | Bêta publique avec compatibilités clairement différenciées de leurs tests. | 0.2.3 signalée fonctionnelle ; aucune preuve 0.3.x en jeu ni test 1.7.104 disponible. Tester localement puis demander confirmation communautaire. |
+| ADR-011 / date inconnue | Proposé | Dédupliquer save et transition en laissant une courte fenêtre au signal save, puis fallback. | Non implémenté ; attention aux saves absentes, latence, combat/downed et cellules. Ne pas modifier tant que non-régression de la version universelle n'est pas établie. |
+| ADR-012 / 2026-12-06 | Accepté | Mémoire persistante dans AGENTS et docs, structure technique intacte. | Maintenance documentaire 0.3.3, aucun changement de gameplay. Préserver l'historique Git, pas de secrets, publication Git autorisée par convention utilisateur. |
+
+Les références sont des SHA abrégés du dépôt, résolubles par git show. Pour toute nouvelle décision, ajouter date, contexte, alternatives, justification, conséquences, statut et références. Si une justification historique manque, le dire explicitement.

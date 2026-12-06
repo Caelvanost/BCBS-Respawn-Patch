@@ -1,6 +1,14 @@
 # Changelog
 
-## Unreleased
+## 0.3.3 - Documentation maintenance (2026-12-06)
+
+- Added persistent project documentation and agent instructions, including audit, architecture, requirements, decisions, roadmap, known issues, testing, conventions and handover.
+- Clarified intended runtime compatibility versus verified build/runtime status and preserved the historical implementation and troubleshooting notes.
+- Updated version metadata and ignored local logs and environment files. No gameplay, native implementation, Papyrus or ESP changes; no 0.3.3 build or runtime test claimed.
+
+## Unreleased (historical standalone development notes)
+
+These retained notes describe the earlier standalone development sequence; some changes were delivered in 0.2.x.
 
 - Refactored the checkpoint controller into a standalone player alias script.
 - Removed the modified `aaaessentialplayerscript.psc` from the repository.

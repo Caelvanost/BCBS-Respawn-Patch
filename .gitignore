@@ -27,3 +27,9 @@
 .idea/
 /.codex/
 /.entire/
+
+# Local diagnostics and environment secrets
+*.log
+.env
+.env.*
+!.env.example
